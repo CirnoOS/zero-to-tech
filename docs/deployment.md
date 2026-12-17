@@ -76,42 +76,45 @@ nginx -p "$PWD/" -c "$PWD/deploy/nginx/personal-site.local.conf" -s quit
 less /tmp/personal-site-nginx/error.log
 ```
 
-## 云服务器部署（Ubuntu + Nginx）
+## 云服务器部署（Ubuntu + Nginx，Git 拉取流程）
 
-以下步骤以 Ubuntu 服务器已安装 Nginx 且域名已经解析到服务器 IP 为前提。本项目是纯静态站点，不需要 Node.js、Python 或其他构建环境。
+以下步骤以 Ubuntu 服务器可以访问 GitHub 且域名已经解析到服务器 IP 为前提。本项目是纯静态站点，不需要 Node.js、Python 或其他构建环境。
 
-### 1. 上传静态文件和配置
+### 1. 推送代码到 GitHub
 
-在本地项目根目录执行，将 `<user>` 和 `<server>` 替换为服务器登录信息：
+在本地项目根目录，把需要部署的提交推送到 GitHub 仓库的 `main` 分支：
 
 ```bash
-ssh <user>@<server> 'mkdir -p /tmp/personal-site'
-scp -r public/. <user>@<server>:/tmp/personal-site/
-scp deploy/nginx/personal-site.conf <user>@<server>:/tmp/personal-site.conf
+git push origin main
 ```
 
-### 2. 放入网页根目录并设置权限
+服务器拉取的是整个仓库，Nginx 的网页根目录指向仓库内的 `public/`，因此 `docs/` 和 `deploy/` 不会被对外提供访问。
 
-登录服务器：
+### 2. 在服务器安装 Nginx 和 Git
+
+登录服务器后执行：
 
 ```bash
-ssh <user>@<server>
+sudo apt update
+sudo apt install -y nginx git
 ```
 
-然后执行：
+### 3. 首次拉取代码
 
 ```bash
-sudo mkdir -p /var/www/personal-site
-sudo cp -a /tmp/personal-site/. /var/www/personal-site/
-sudo chown -R root:root /var/www/personal-site
-sudo find /var/www/personal-site -type d -exec chmod 755 {} +
-sudo find /var/www/personal-site -type f -exec chmod 644 {} +
+sudo git clone https://github.com/CirnoOS/zero-to-tech.git /var/www/personal-site
 ```
 
-### 3. 安装并启用站点配置
+如果仓库是私有的，改用 SSH 地址（需要先在服务器配置 GitHub Deploy Key）：
 
 ```bash
-sudo cp /tmp/personal-site.conf /etc/nginx/sites-available/personal-site
+sudo git clone git@github.com:CirnoOS/zero-to-tech.git /var/www/personal-site
+```
+
+### 4. 安装并启用站点配置
+
+```bash
+sudo cp /var/www/personal-site/deploy/nginx/personal-site.conf /etc/nginx/sites-available/personal-site
 sudoedit /etc/nginx/sites-available/personal-site
 ```
 
@@ -127,7 +130,7 @@ sudo ln -s /etc/nginx/sites-available/personal-site /etc/nginx/sites-enabled/per
 sudo rm -f /etc/nginx/sites-enabled/default
 ```
 
-### 4. 检查并重载 Nginx
+### 5. 检查并重载 Nginx
 
 ```bash
 sudo nginx -t
@@ -135,5 +138,15 @@ sudo systemctl reload nginx
 ```
 
 只有 `nginx -t` 成功后才重载。随后通过域名访问站点，确认首页和 CSS 都能正常加载。
+
+### 6. 后续更新
+
+本地推送新提交到 GitHub 后，在服务器执行：
+
+```bash
+sudo git -C /var/www/personal-site pull --ff-only
+```
+
+静态文件更新后立即生效，不需要重载 Nginx。如果本次更新包含 `deploy/nginx/` 下的配置变更，则需要重新复制站点配置，并重新执行 `sudo nginx -t` 和 `sudo systemctl reload nginx`。
 
 当前阶段只提供 HTTP 80 端口配置；域名正式启用后，HTTPS 证书和跳转应在后续部署步骤中单独配置。

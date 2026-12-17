@@ -164,10 +164,6 @@ main {
   display: block;
 }
 
-.hero-title__line--offset {
-  padding-inline-start: 0.66em;
-}
-
 .hero__aside {
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--ink);
