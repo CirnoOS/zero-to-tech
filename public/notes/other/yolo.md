@@ -1,3 +1,6 @@
+## 0. 入门教程推荐
+[YOLO入门视频教程](https://www.bilibili.com/video/BV182bZzMEYD/)
+
 ## 1. 模型推理
 
 模板代码：
