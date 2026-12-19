@@ -134,8 +134,8 @@ a {
 
 .site-nav__avatar {
   display: block;
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   object-fit: cover;
