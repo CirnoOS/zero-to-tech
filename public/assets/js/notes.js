@@ -12,7 +12,7 @@
   };
 
   const fetchIndex = async () => {
-    const response = await fetch("index.json");
+    const response = await fetch("index.json", { cache: "no-cache" });
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -211,10 +211,64 @@
     };
 
     const preprocessMarkdown = (markdown) => {
-      const chunks = markdown.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g);
-      return chunks
-        .map((chunk, index) => (index % 2 === 1 ? chunk : transformChunk(chunk)))
+      const mathHtml = [];
+
+      const renderMath = (tex, displayMode) => {
+        if (typeof window.katex === "undefined") return null;
+
+        try {
+          const html = window.katex.renderToString(tex, {
+            displayMode,
+            throwOnError: false,
+            strict: "ignore",
+          });
+          const wrapped = displayMode
+            ? `<span class="math-block">${html}</span>`
+            : html;
+          const index = mathHtml.push(wrapped) - 1;
+          return `KATEXPLACEHOLDER${index}X`;
+        } catch (error) {
+          return null;
+        }
+      };
+
+      const transformMath = (chunk) => {
+        let result = chunk;
+
+        result = result.replace(
+          /(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g,
+          (match, tex) => renderMath(tex.trim(), true) ?? match
+        );
+
+        result = result.replace(
+          /(?<!\\)\\\[([\s\S]+?)(?<!\\)\\\]/g,
+          (match, tex) => renderMath(tex.trim(), true) ?? match
+        );
+
+        result = result.replace(
+          /(?<!\\)\\\(([^\n]+?)(?<!\\)\\\)/g,
+          (match, tex) => renderMath(tex, false) ?? match
+        );
+
+        result = result.replace(
+          /(?<!\\)\$(?!\s)([^\n$]+?)(?<!\s)(?<!\\)\$(?!\d)/g,
+          (match, tex) => renderMath(tex, false) ?? match
+        );
+
+        return result;
+      };
+
+      const chunks = markdown.split(
+        /(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g
+      );
+      const prepared = chunks
+        .map((chunk, index) => {
+          if (index % 2 === 1) return chunk;
+          return transformChunk(transformMath(chunk));
+        })
         .join("");
+
+      return { prepared, mathHtml };
     };
 
     const loadNote = async () => {
@@ -249,17 +303,27 @@
           return;
         }
 
-        const response = await fetch(encodeURI(found.note.file));
+        const response = await fetch(encodeURI(found.note.file), {
+          cache: "no-cache",
+        });
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
 
         const markdown = await response.text();
-        const html = window.marked.parse(preprocessMarkdown(markdown), {
+        const { prepared, mathHtml } = preprocessMarkdown(markdown);
+        let html = window.marked.parse(prepared, {
           gfm: true,
           breaks: true,
         });
+
+        if (mathHtml.length > 0) {
+          html = html.replace(
+            /KATEXPLACEHOLDER(\d+)X/g,
+            (match, index) => mathHtml[Number(index)] ?? match
+          );
+        }
 
         categoryElement.textContent = found.category.name;
         titleElement.textContent = found.note.title;

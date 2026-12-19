@@ -870,6 +870,18 @@ main {
   box-shadow: 2px 2px 0 var(--line);
 }
 
+.prose .math-block {
+  display: block;
+  margin: 1.1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.2rem;
+}
+
+.prose .math-block .katex-display {
+  margin: 0;
+}
+
 .site-footer {
   background: var(--ink);
   color: var(--paper);
