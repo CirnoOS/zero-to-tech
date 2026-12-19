@@ -7,7 +7,7 @@
 - `deploy/nginx/personal-site.conf`：云服务器部署用的 Nginx 站点模板。
 - `docs/`：开发进度、变更日志和部署说明，不对外提供访问。
 
-所有 HTML 页面的页脚直接包含 ICP 备案和公安备案信息（当前为占位符），随 Git 追踪。上线前把各页面中的占位备案号替换为真实号码；以后新增页面时复制相同的 `.site-footer__beian` 结构。
+所有 HTML 页面的页脚都包含 ICP 备案和公安备案占位信息，样式定义在 `public/assets/css/main.css` 的 `.site-footer__beian`。上线前把 `京ICP备XXXXXXXX号-1`、`京公网安备 XXXXXXXXXXXXXX号` 替换为真实备案号，公安备案链接中的 `code` 参数需与备案号数字一致。
 
 ## 快速预览
 
@@ -63,7 +63,7 @@ nginx -p "$PWD/" -c "$PWD/deploy/nginx/personal-site.local.conf"
 - `/` 返回 `200`，类型为 `text/html`。
 - `/assets/css/main.css` 返回 `200`，类型为 `text/css`。
 - 任意不存在的路径（例如 `/not-found`）返回 `404`。
-- `/`、`/notes/index.html`、`/notes/note.html` 的页脚都包含备案栏。
+- `/`、`/notes/index.html`、`/notes/note.html` 的页脚都包含备案信息。
 
 如果 8080 端口已被占用，修改 `personal-site.local.conf` 中的 `listen` 端口，并访问对应端口。
 
