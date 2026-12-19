@@ -902,6 +902,26 @@ main {
   margin: 0;
 }
 
+.site-footer__beian {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  padding-block: 0 1.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.site-footer__beian a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer__beian a:hover {
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .notes-list__arrow {
     transition: none;
