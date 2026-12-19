@@ -1,5 +1,0 @@
-# 备案栏注入配置示例：复制后填写真实备案号，不要提交真实备案号到 Git。
-# 本地验证：复制为 deploy/nginx/beian.local.conf
-# 云服务器：复制为 /etc/nginx/snippets/personal-site-beian.conf
-sub_filter_once on;
-sub_filter '</footer>' '<div class="container site-footer__beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备XXXXXXXX号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=XXXXXXXXXXXXXX" target="_blank" rel="noopener noreferrer">京公网安备 XXXXXXXXXXXXXX号</a></div></footer>';

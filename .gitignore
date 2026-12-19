@@ -3,9 +3,5 @@
 AGENTS.md
 CLAUDE.md
 
-# local-only filing variant
-public/index.beian.html
-deploy/nginx/beian.local.conf
-
 
 
