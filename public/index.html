@@ -95,27 +95,48 @@
         </div>
       </section>
 
-      <section class="calendar" aria-labelledby="calendar-title">
-        <div class="section-header">
-          <h2 id="calendar-title">本月日历</h2>
-          <p id="year-progress">今年已走过 0%</p>
-        </div>
-
-        <div class="calendar__board">
-          <p class="calendar__month" id="calendar-month">本月</p>
-          <div class="calendar__weekdays" aria-hidden="true">
-            <span>一</span>
-            <span>二</span>
-            <span>三</span>
-            <span>四</span>
-            <span>五</span>
-            <span>六</span>
-            <span>日</span>
+      <div class="home-modules">
+        <section class="calendar" aria-labelledby="calendar-title">
+          <div class="section-header">
+            <h2 id="calendar-title">本月日历</h2>
+            <p id="year-progress">今年已走过 0%</p>
           </div>
-          <ol class="calendar__grid" id="calendar-grid" role="list" aria-label="本月日历"></ol>
-          <p class="calendar__fallback" id="calendar-fallback">启用 JavaScript 后显示本月日历。</p>
-        </div>
-      </section>
+
+          <div class="calendar__board">
+            <p class="calendar__month" id="calendar-month">本月</p>
+            <div class="calendar__weekdays" aria-hidden="true">
+              <span>一</span>
+              <span>二</span>
+              <span>三</span>
+              <span>四</span>
+              <span>五</span>
+              <span>六</span>
+              <span>日</span>
+            </div>
+            <ol class="calendar__grid" id="calendar-grid" role="list" aria-label="本月日历"></ol>
+            <p class="calendar__fallback" id="calendar-fallback">启用 JavaScript 后显示本月日历。</p>
+          </div>
+        </section>
+
+        <section class="stack" aria-labelledby="stack-title">
+          <div class="section-header">
+            <h2 id="stack-title">已学技术栈与工具</h2>
+            <p>持续更新</p>
+          </div>
+
+          <div class="stack__board">
+            <ul class="stack__list" role="list">
+              <li class="stack__item">HTML</li>
+              <li class="stack__item">CSS</li>
+              <li class="stack__item">JavaScript</li>
+              <li class="stack__item">Nginx</li>
+              <li class="stack__item">Git</li>
+              <li class="stack__item">Linux</li>
+              <li class="stack__item">VS Code</li>
+            </ul>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
