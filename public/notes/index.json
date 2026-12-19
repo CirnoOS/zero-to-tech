@@ -1,0 +1,43 @@
+{
+  "categories": [
+    {
+      "id": "tools",
+      "name": "工具",
+      "notes": [
+        { "title": "CMake 与库文件", "file": "tools/cmake.md" },
+        { "title": "pi 使用笔记", "file": "tools/pi.md" },
+        { "title": "uv 使用笔记", "file": "tools/uv.md" }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "notes": [
+        { "title": "Matplotlib（pyplot）", "file": "python/Matplotlib（pyplot).md" },
+        { "title": "NumPy", "file": "python/NumPy.md" },
+        { "title": "Pandas", "file": "python/Pandas.md" },
+        { "title": "Python 内置函数", "file": "python/library.md" },
+        { "title": "Python 正则表达式", "file": "python/re.md" },
+        { "title": "Python 小技巧", "file": "python/trick.md" }
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "notes": [
+        { "title": "RPM 包管理器", "file": "linux/PackageManager.md" },
+        { "title": "Vim 使用笔记", "file": "linux/Vim.md" },
+        { "title": "Linux 常用命令", "file": "linux/commands.md" },
+        { "title": "Git 常用命令", "file": "linux/git.md" },
+        { "title": "Linux 服务管理", "file": "linux/system.md" }
+      ]
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "notes": [
+        { "title": "YOLO 模型使用笔记", "file": "other/yolo.md" }
+      ]
+    }
+  ]
+}

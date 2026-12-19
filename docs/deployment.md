@@ -9,7 +9,7 @@
 
 ## 快速预览
 
-不启动 Nginx 时，可以直接用浏览器打开 `public/index.html` 查看页面和样式。这种方式适合快速调整文案和视觉，但不能验证 HTTP 状态码、响应类型和 Nginx 配置。
+不启动 Nginx 时，可以直接用浏览器打开 `public/index.html` 查看页面和样式。这种方式适合快速调整文案和视觉，但不能验证 HTTP 状态码、响应类型和 Nginx 配置。学习笔记页面需要读取 `.md` 和 `index.json`，不能直接用 `file://` 打开，必须通过本地 Nginx 访问。
 
 ## 本地 Nginx 验证（Ubuntu）
 
