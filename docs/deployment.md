@@ -3,15 +3,22 @@
 ## 目录约定
 
 - `public/`：网站的静态文件，也是 Nginx 的网页根目录。
+- `public/partials/site-footer.html`：所有页面共用的页脚片段，包含 ICP 备案和公安备案占位信息。
 - `deploy/nginx/personal-site.local.conf`：本机验证用的 Nginx 配置。
 - `deploy/nginx/personal-site.conf`：云服务器部署用的 Nginx 站点模板。
 - `docs/`：开发进度、变更日志和部署说明，不对外提供访问。
 
-所有 HTML 页面的页脚都包含 ICP 备案和公安备案占位信息，样式定义在 `public/assets/css/main.css` 的 `.site-footer__beian`。上线前把 `京ICP备XXXXXXXX号-1`、`京公网安备 XXXXXXXXXXXXXX号` 替换为真实备案号，公安备案链接中的 `code` 参数需与备案号数字一致。
+页面不再直接写页脚，而是在页脚位置引入公共片段：
+
+```html
+<!--# include virtual="/partials/site-footer.html" -->
+```
+
+Nginx 配置开启了 `ssi on;`，返回页面时会把片段展开为完整 `<footer>`。以后新增页面时在页脚位置写上这一行即可获得相同的页脚和备案栏；修改备案号只需编辑 `public/partials/site-footer.html`，把 `京ICP备XXXXXXXX号-1`、`京公网安备 XXXXXXXXXXXXXX号` 替换为真实备案号，公安备案链接中的 `code` 参数需与备案号数字一致。页脚样式在 `public/assets/css/main.css` 的 `.site-footer__beian`。
 
 ## 快速预览
 
-不启动 Nginx 时，可以直接用浏览器打开 `public/index.html` 查看页面和样式。这种方式适合快速调整文案和视觉，但不能验证 HTTP 状态码、响应类型和 Nginx 配置。学习笔记页面需要读取 `.md` 和 `index.json`，不能直接用 `file://` 打开，必须通过本地 Nginx 访问。
+不启动 Nginx 时，可以直接用浏览器打开 `public/index.html` 查看页面和样式。这种方式适合快速调整文案和视觉，但不能验证 HTTP 状态码、响应类型和 Nginx 配置。页脚通过 Nginx SSI 引入，直接打开 `file://` 时不会渲染页脚。学习笔记页面需要读取 `.md` 和 `index.json`，不能直接用 `file://` 打开，必须通过本地 Nginx 访问。
 
 ## 本地 Nginx 验证（Ubuntu）
 
@@ -63,7 +70,7 @@ nginx -p "$PWD/" -c "$PWD/deploy/nginx/personal-site.local.conf"
 - `/` 返回 `200`，类型为 `text/html`。
 - `/assets/css/main.css` 返回 `200`，类型为 `text/css`。
 - 任意不存在的路径（例如 `/not-found`）返回 `404`。
-- `/`、`/notes/index.html`、`/notes/note.html` 的页脚都包含备案信息。
+- `/`、`/notes/index.html`、`/notes/note.html` 的 HTML 中包含展开后的完整页脚（`.site-footer__beian` 和备案占位信息），且不出现 `include virtual` 指令原文。
 
 如果 8080 端口已被占用，修改 `personal-site.local.conf` 中的 `listen` 端口，并访问对应端口。
 
@@ -140,7 +147,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-只有 `nginx -t` 成功后才重载。随后通过域名访问站点，确认首页和 CSS 都能正常加载。
+只有 `nginx -t` 成功后才重载。站点配置中的 `ssi on;` 负责展开页脚片段，更新配置时不要删除。随后通过域名访问站点，确认首页和 CSS 都能正常加载，页脚显示备案信息。
 
 ### 6. 后续更新
 
