@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="记录我的学习过程、学习笔记与学习成果。">
-    <title>我的个人网站</title>
+    <meta name="description" content="CirnoOS的个人空间，记录学习笔记，项目作品实践">
+    <title>CirnoOS的个人空间</title>
     <link rel="stylesheet" href="assets/css/main.css">
     <script src="assets/js/main.js" defer></script>
   </head>
@@ -15,9 +15,41 @@
       <div class="container site-header__inner">
         <a class="site-brand" href="index.html">
           <span class="site-brand__mark" aria-hidden="true"></span>
-          <span>我的个人网站</span>
+          <span>主页</span>
         </a>
-        <p class="site-header__note">个人学习档案</p>
+
+        <nav class="site-nav" aria-label="页面索引">
+          <button
+            class="site-nav__trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav-menu"
+            aria-label="页面索引"
+          >
+            <img
+              class="site-nav__avatar"
+              src="assets/images/cirno.jpg"
+              alt=""
+              width="40"
+              height="40"
+            >
+          </button>
+          <ul class="site-nav__menu" id="site-nav-menu" role="list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html" aria-current="page">主页</a>
+            </li>
+            <li class="site-nav__item">
+              <span class="site-nav__link site-nav__link--pending">
+                学习笔记<span class="site-nav__tag">即将上线</span>
+              </span>
+            </li>
+            <li class="site-nav__item">
+              <span class="site-nav__link site-nav__link--pending">
+                个人作品<span class="site-nav__tag">即将上线</span>
+              </span>
+            </li>
+          </ul>
+        </nav>
       </div>
     </header>
 
@@ -29,12 +61,19 @@
             学习 · 记录 · 实践
           </p>
           <h1 id="main-content" tabindex="-1">
-            <span class="hero-title__line">我的个人网站</span>
+            <span class="hero-title__line">CirnoOS's home</span>
           </h1>
         </div>
 
         <div class="hero__aside">
-          <p class="hero-description">记录我的学习过程、学习笔记与学习成果。</p>
+          <div class="daily-poem">
+            <p class="hero-description daily-poem__line" id="daily-poem-line">
+              床前明月光，疑是地上霜。
+            </p>
+            <p class="daily-poem__meta">
+              <span id="daily-poem-author">李白</span>《<span id="daily-poem-title">静夜思</span>》
+            </p>
+          </div>
         </div>
       </section>
 
@@ -42,7 +81,11 @@
         <div class="note">
           <div class="note__body">
             <h2 id="about-title">关于这里</h2>
-            <p>我在通过搭建这个个人网站学习全栈开发：先把静态页面和 Nginx 部署跑通，再逐步加入<mark class="marker">学习笔记、个人作品和后端功能</mark>。这里会留下过程中的记录、练习和踩过的坑。</p>
+            <p>这是一个简单的个人网站，记录个人学习笔记和全栈学习历程的作品</p>
+            <br>
+            <div>项目地址：
+              <a href="https://github.com/CirnoOS/zero-to-tech">https://github.com/CirnoOS/zero-to-tech</a>
+            </div>
           </div>
 
           <div class="today-stamp">
@@ -52,31 +95,26 @@
         </div>
       </section>
 
-      <section class="index" aria-labelledby="index-title">
+      <section class="calendar" aria-labelledby="calendar-title">
         <div class="section-header">
-          <h2 id="index-title">内容索引</h2>
-          <p>持续整理中</p>
+          <h2 id="calendar-title">本月日历</h2>
+          <p id="year-progress">今年已走过 0%</p>
         </div>
 
-        <ol class="index-list" role="list">
-          <li class="index-item">
-            <span class="index-number" aria-hidden="true">01</span>
-            <div class="index-body">
-              <h3>学习笔记</h3>
-              <p>整理学习过程中的概念、实践记录与阶段总结。</p>
-            </div>
-            <span class="index-status">即将上线</span>
-          </li>
-
-          <li class="index-item">
-            <span class="index-number" aria-hidden="true">02</span>
-            <div class="index-body">
-              <h3>个人作品</h3>
-              <p>展示学习过程中完成的练习、实验与小项目。</p>
-            </div>
-            <span class="index-status">即将上线</span>
-          </li>
-        </ol>
+        <div class="calendar__board">
+          <p class="calendar__month" id="calendar-month">本月</p>
+          <div class="calendar__weekdays" aria-hidden="true">
+            <span>一</span>
+            <span>二</span>
+            <span>三</span>
+            <span>四</span>
+            <span>五</span>
+            <span>六</span>
+            <span>日</span>
+          </div>
+          <ol class="calendar__grid" id="calendar-grid" role="list" aria-label="本月日历"></ol>
+          <p class="calendar__fallback" id="calendar-fallback">启用 JavaScript 后显示本月日历。</p>
+        </div>
       </section>
     </main>
 
