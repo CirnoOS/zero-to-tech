@@ -3,6 +3,7 @@
 ## 2026-12-26
 
 - 项目改造为 Vite (vanilla) 多页项目：`index.html`、`notes/index.html`、`notes/note.html` 作为构建入口，JS/CSS 移入 `src/` 由 Vite 处理，笔记内容、图片和 vendor 库保留在 `public/`；增加 `npm run dev/build/preview`；Nginx 根目录改为 `dist/`，部署流程改为服务器端安装 Node.js 并构建；页脚仍由 Nginx SSI 展开。
+- 顶栏导航左侧增加「学习笔记」链接和不可点击的「个人作品（即将上线）」项，与头像下拉菜单一致；窄屏下隐藏「即将上线」标签。
 
 ## 2026-12-19
 
