@@ -3,14 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="CirnoOS的学习笔记">
+    <meta name="description" content="CirnoOS的学习笔记，按分类整理">
     <title>学习笔记 - CirnoOS的个人空间</title>
-    <link rel="stylesheet" href="../assets/css/main.css">
-    <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
-    <script src="../assets/js/main.js" defer></script>
-    <script src="../assets/js/vendor/marked.min.js" defer></script>
-    <script src="../assets/vendor/katex/katex.min.js" defer></script>
-    <script src="../assets/js/notes.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/notes.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -32,7 +28,7 @@
           >
             <img
               class="site-nav__avatar"
-              src="../assets/images/cirno.jpg"
+              src="/assets/images/cirno.jpg"
               alt=""
               width="52"
               height="52"
@@ -43,7 +39,7 @@
               <a class="site-nav__link" href="../index.html">主页</a>
             </li>
             <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html">学习笔记</a>
+              <a class="site-nav__link" href="index.html" aria-current="page">学习笔记</a>
             </li>
             <li class="site-nav__item">
               <span class="site-nav__link site-nav__link--pending">
@@ -56,20 +52,17 @@
     </header>
 
     <main class="container">
-      <nav class="note-breadcrumb" aria-label="面包屑">
-        <a class="note-back" href="index.html">← 学习笔记</a>
-      </nav>
+      <header class="notes-hero">
+        <p class="eyebrow">
+          <span class="eyebrow__mark" aria-hidden="true"></span>
+          学习 · 记录 · 实践
+        </p>
+        <h1 id="main-content" tabindex="-1">学习笔记</h1>
+      </header>
 
-      <article class="note-sheet" aria-labelledby="note-title">
-        <header class="note-sheet__header" id="note-header" hidden>
-          <p class="note-sheet__category" id="note-category"></p>
-          <h1 id="note-title" tabindex="-1"></h1>
-        </header>
-
-        <div class="prose" id="note-content">
-          <p class="notes-status">启用 JavaScript 后查看笔记内容。</p>
-        </div>
-      </article>
+      <div class="notes-categories" id="notes-categories" aria-live="polite">
+        <p class="notes-status">启用 JavaScript 后显示笔记列表。</p>
+      </div>
     </main>
 
     <!--# include virtual="/partials/site-footer.html" -->

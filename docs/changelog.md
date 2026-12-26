@@ -1,5 +1,9 @@
 # 变更日志
 
+## 2026-12-26
+
+- 项目改造为 Vite (vanilla) 多页项目：`index.html`、`notes/index.html`、`notes/note.html` 作为构建入口，JS/CSS 移入 `src/` 由 Vite 处理，笔记内容、图片和 vendor 库保留在 `public/`；增加 `npm run dev/build/preview`；Nginx 根目录改为 `dist/`，部署流程改为服务器端安装 Node.js 并构建；页脚仍由 Nginx SSI 展开。
+
 ## 2026-12-19
 
 - 页脚抽取为公共片段 `public/partials/site-footer.html`，所有页面通过 Nginx SSI 引入，Nginx 配置开启 `ssi on;`；新增页面引入该片段即可获得相同页脚和备案栏。

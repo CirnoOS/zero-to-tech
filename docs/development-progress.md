@@ -2,9 +2,9 @@
 
 ## 当前模块
 
-- 模块：学习笔记 LaTeX 公式渲染
+- 模块：项目改造为 Vite (vanilla) 多页项目
 - 状态：已完成
-- 完成日期：2026-12-19
+- 完成日期：2026-12-26
 
 ## 已完成
 
@@ -26,6 +26,7 @@
 - [x] 所有页面页脚加入 ICP 备案和公安备案占位模板，随 Git 追踪
 - [x] 页脚抽取为公共片段，通过 Nginx SSI 在所有页面统一引入
 - [x] 建立开发进度文档和变更日志
+- [x] 改造为 Vite (vanilla) 多页项目：页面入口移至 `index.html` 和 `notes/`，JS/CSS 移入 `src/`，笔记内容、图片和 vendor 库保留在 `public/`，增加 `npm run dev/build/preview`，Nginx 根目录改为 `dist/`
 
 ## 待开发
 

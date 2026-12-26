@@ -3,5 +3,9 @@
 AGENTS.md
 CLAUDE.md
 
+# node libraries
+node_modules
 
+# build
+dist
 

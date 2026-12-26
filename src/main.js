@@ -1,3 +1,5 @@
+import "./assets/css/main.css";
+
 const now = new Date();
 
 const dateElement = document.querySelector("#today-date");

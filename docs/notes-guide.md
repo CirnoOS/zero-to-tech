@@ -1,19 +1,20 @@
 # 学习笔记维护说明
 
-笔记模块是纯静态实现：列表页和详情页在浏览器中读取 `index.json` 与 Markdown 文件，用本地引入的 `marked` 渲染，没有构建步骤。
+笔记模块的页面由 Vite 构建：列表页和详情页在浏览器中读取 `index.json` 与 Markdown 文件，用本地引入的 `marked` 渲染，公式用本地 KaTeX 渲染。笔记内容文件位于 `public/notes/`，构建时原样复制到 `dist/notes/`。
 
 ## 目录结构
 
 ```
-public/notes/
-  index.html          学习笔记列表页
-  note.html           笔记详情页（note.html?file=分类/文件名.md）
-  index.json          分类与笔记索引
-  tools/              工具
-  python/             Python
-  linux/              Linux
-  other/              其他
-  attachments/        笔记图片
+notes/                      页面入口（Vite 多页入口）
+  index.html                学习笔记列表页
+  note.html                 笔记详情页（note.html?file=分类/文件名.md）
+public/notes/               笔记内容，构建时原样复制到 dist/notes/
+  index.json                分类与笔记索引
+  tools/                    工具
+  python/                   Python
+  linux/                    Linux
+  other/                    其他
+  attachments/              笔记图片
 ```
 
 分类与目录的对应关系以及页面显示的分类名都在 `public/notes/index.json` 中维护。
@@ -27,7 +28,7 @@ public/notes/
    { "title": "页面显示的标题", "file": "tools/new-note.md" }
    ```
 
-3. 刷新页面即可看到，无需构建或重启 Nginx。
+3. 开发服务器下刷新页面即可看到；构建产物需要重新执行 `npm run build`。
 
 `file` 是相对 `public/notes/` 的路径，必须和实际文件名完全一致（包括大小写和全角/半角符号）。
 
@@ -55,11 +56,13 @@ public/notes/
 
 ## 本地预览
 
-笔记页通过 `fetch` 读取 `.md` 文件，不能直接用 `file://` 打开，需要用本地 Nginx 访问。启动方式见 [deployment.md](deployment.md) 的“本地 Nginx 验证”部分，然后打开：
+笔记页通过 `fetch` 读取 `.md` 文件，不能直接用 `file://` 打开。开发时执行 `npm run dev`，然后打开（启动方式见 [deployment.md](deployment.md) 的“本地开发”部分）：
 
-- 列表页：<http://127.0.0.1:8080/notes/>
-- 详情页示例：<http://127.0.0.1:8080/notes/note.html?file=linux%2FVim.md>
+- 列表页：<http://localhost:5173/notes/>
+- 详情页示例：<http://localhost:5173/notes/note.html?file=linux%2FVim.md>
+
+需要验证本地 Nginx 时，先执行 `npm run build`，再按 deployment.md 的“本地 Nginx 验证”启动，访问 <http://127.0.0.1:8080/notes/>。
 
 ## 部署更新
 
-本地提交并推送到 GitHub 后，在服务器执行 `git pull` 即可生效，不需要重新构建或重载 Nginx。
+本地提交并推送到 GitHub 后，在服务器执行 `git pull`、`npm ci` 和 `npm run build` 即可生效，不需要重载 Nginx，步骤见 [deployment.md](deployment.md) 的“后续更新”。

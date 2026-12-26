@@ -1,0 +1,35 @@
+{
+  "name": "zero-to-tech",
+  "version": "1.0.0",
+  "description": "本项目是个人学习全栈的记录和作品练习。",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CirnoOS/zero-to-tech.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/CirnoOS/zero-to-tech/issues"
+  },
+  "homepage": "https://github.com/CirnoOS/zero-to-tech#readme",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
