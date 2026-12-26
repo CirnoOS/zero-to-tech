@@ -147,19 +147,6 @@ a.site-links__link:hover {
   color: var(--accent);
 }
 
-.site-links__link--pending {
-  color: var(--ink-soft);
-  cursor: default;
-}
-
-.site-links__tag {
-  display: none;
-  color: var(--accent);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
 @media (min-width: 48rem) {
   .site-header__start {
     gap: 1.5rem;
@@ -167,10 +154,6 @@ a.site-links__link:hover {
 
   .site-links__list {
     gap: 1rem;
-  }
-
-  .site-links__tag {
-    display: inline;
   }
 }
 
@@ -256,19 +239,6 @@ a.site-links__link:hover {
 a.site-nav__link:hover {
   background: rgb(178 57 33 / 8%);
   color: var(--accent);
-}
-
-.site-nav__link--pending {
-  color: var(--ink-soft);
-  font-weight: 500;
-  cursor: default;
-}
-
-.site-nav__tag {
-  color: var(--accent);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -610,6 +580,27 @@ main {
   font-size: 0.8rem;
   line-height: 1.5;
   letter-spacing: 0.01em;
+}
+
+.works-hero {
+  padding-block: clamp(2.75rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.works-hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+}
+
+.works-empty {
+  padding-block-end: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.works-empty .note {
+  max-inline-size: 44rem;
 }
 
 .notes-hero {
