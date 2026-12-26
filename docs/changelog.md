@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- 添加 32×32 的站点图标 `public/favicon.png`，所有页面通过 `<link rel="icon">` 引用。
 - 新增「个人作品」入口页 `/works/`（当前显示“作品整理中”空状态），加入 Vite 多页构建入口；全站顶栏和头像菜单中的「个人作品」改为可点击链接，移除“即将上线”标签及相关样式。
 - 项目改造为 Vite (vanilla) 多页项目：`index.html`、`notes/index.html`、`notes/note.html` 作为构建入口，JS/CSS 移入 `src/` 由 Vite 处理，笔记内容、图片和 vendor 库保留在 `public/`；增加 `npm run dev/build/preview`；Nginx 根目录改为 `dist/`，部署流程改为服务器端安装 Node.js 并构建；页脚仍由 Nginx SSI 展开。
 - 顶栏导航左侧增加「学习笔记」链接和不可点击的「个人作品（即将上线）」项，与头像下拉菜单一致；窄屏下隐藏「即将上线」标签。
