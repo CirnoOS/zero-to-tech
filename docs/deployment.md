@@ -166,14 +166,33 @@ sudo npm run build
 
 `npm ci` 按 `package-lock.json` 安装锁定版本，`npm run build` 生成 `/var/www/personal-site/dist/`。`dist/` 和 `node_modules/` 不在 Git 中，必须在服务器上执行构建。
 
-### 5. 安装并启用站点配置
+### 5. 准备 SSL 证书并安装站点配置
+
+站点模板包含两个 `server` 块：80 端口统一 `301` 跳转到 HTTPS，443 端口加载证书并提供站点。先把证书文件放到服务器上的固定目录（如果证书已经由 certbot 管理在 `/etc/letsencrypt/live/<域名>/`，可直接使用下面的 `config` 中的对应路径，跳过复制）：
+
+```bash
+sudo mkdir -p /etc/nginx/ssl
+sudo cp /path/to/fullchain.pem /etc/nginx/ssl/fullchain.pem
+sudo cp /path/to/privkey.pem /etc/nginx/ssl/privkey.pem
+sudo chmod 600 /etc/nginx/ssl/privkey.pem
+```
+
+`fullchain.pem` 是包含服务器证书和中间证书的完整证书链（云厂商下载的 `.pem` 或 `.crt` 通常就是它），`privkey.pem` 是对应的私钥（通常是 `.key` 文件）。文件名不同时，下面修改配置里的路径即可。
+
+复制站点配置并编辑：
 
 ```bash
 sudo cp /var/www/personal-site/deploy/nginx/personal-site.conf /etc/nginx/sites-available/personal-site
 sudoedit /etc/nginx/sites-available/personal-site
 ```
 
-把 `server_name` 中的 `example.com www.example.com` 改成实际域名。配置中的 `root` 已指向 `/var/www/personal-site/dist`，请确认不要改回 `public`。然后启用站点：
+需要检查以下几处：
+
+- 两个 `server` 块里的 `server_name` 都要把 `example.com www.example.com` 改成实际域名。
+- 443 端口块里的 `ssl_certificate` 和 `ssl_certificate_key` 改为服务器上证书和私钥的实际路径。
+- `root` 已指向 `/var/www/personal-site/dist`，请确认不要改回 `public`；`ssi on;` 也不能删除。
+
+然后启用站点：
 
 ```bash
 sudo ln -s /etc/nginx/sites-available/personal-site /etc/nginx/sites-enabled/personal-site
@@ -185,14 +204,31 @@ sudo ln -s /etc/nginx/sites-available/personal-site /etc/nginx/sites-enabled/per
 sudo rm -f /etc/nginx/sites-enabled/default
 ```
 
-### 6. 检查并重载 Nginx
+### 6. 开放端口、检查并重载 Nginx
+
+云服务器的安全组 / 防火墙需要放行 TCP 80 和 443（80 用于跳转到 HTTPS，443 用于 HTTPS 访问）。如果服务器启用了 UFW：
+
+```bash
+sudo ufw status
+sudo ufw allow 'Nginx Full'
+```
+
+检查配置并重载：
 
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-只有 `nginx -t` 成功后才重载。站点配置中的 `ssi on;` 负责展开页脚片段，更新配置时不要删除。随后通过域名访问站点，确认首页、CSS 都能正常加载，页脚显示备案信息。
+只有 `nginx -t` 成功后才重载。站点配置中的 `ssi on;` 负责展开页脚片段，更新配置时不要删除。随后用 `curl` 验证跳转和证书：
+
+```bash
+curl -I http://example.com          # 应返回 301，Location 指向 https://example.com/
+curl -I https://example.com         # 应返回 200
+curl -I https://www.example.com
+```
+
+再用浏览器打开 `https://` 域名，确认地址栏显示安全锁、首页和 CSS 正常加载、页脚显示备案信息。证书快过期或更换证书后，替换 `/etc/nginx/ssl/` 下的文件，再执行 `sudo nginx -t` 和 `sudo systemctl reload nginx` 使其生效。
 
 ### 7. 后续更新
 
@@ -206,5 +242,3 @@ sudo npm run build
 ```
 
 重新构建后静态文件立即更新，不需要重载 Nginx。如果本次更新包含 `deploy/nginx/` 下的配置变更，则需要重新复制站点配置，并重新执行 `sudo nginx -t` 和 `sudo systemctl reload nginx`。
-
-当前阶段只提供 HTTP 80 端口配置；域名正式启用后，HTTPS 证书和跳转应在后续部署步骤中单独配置。
