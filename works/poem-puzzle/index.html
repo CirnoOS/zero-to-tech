@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="诗词拼句：把打乱的一联五言诗拼回原句的纯前端小游戏"
+    >
+    <title>诗词拼句 - CirnoOS的个人空间</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/poem-puzzle.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="site-header__start">
+          <a class="site-brand" href="../../index.html">
+            <span class="site-brand__mark" aria-hidden="true"></span>
+            <span>主页</span>
+          </a>
+
+          <nav class="site-links" aria-label="主导航">
+            <ul class="site-links__list" role="list">
+              <li>
+                <a class="site-links__link" href="../../notes/index.html">学习笔记</a>
+              </li>
+              <li>
+                <a class="site-links__link" href="../index.html">个人作品</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <nav class="site-nav" aria-label="页面索引">
+          <button
+            class="site-nav__trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav-menu"
+            aria-label="页面索引"
+          >
+            <img
+              class="site-nav__avatar"
+              src="/assets/images/cirno.jpg"
+              alt=""
+              width="52"
+              height="52"
+            >
+          </button>
+          <ul class="site-nav__menu" id="site-nav-menu" role="list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="../../index.html">主页</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="../../notes/index.html">学习笔记</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="../index.html">个人作品</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="note-breadcrumb" aria-label="面包屑">
+        <a class="note-back" href="../index.html">← 返回个人作品</a>
+      </nav>
+
+      <header class="poem-game__hero">
+        <p class="eyebrow">
+          <span class="eyebrow__mark" aria-hidden="true"></span>
+          个人作品 · 五言拼句
+        </p>
+        <h1 id="main-content" tabindex="-1">诗词拼句</h1>
+        <p class="poem-game__intro">
+          每关给出一联打乱顺序的五言诗，把字块按顺序放进空格，拼出上句和下句；填满即判定。共 5 关，满分 8 分，答错和提示都会扣分。
+        </p>
+      </header>
+
+      <section class="poem-game" aria-label="诗词拼句游戏">
+        <div id="game-play">
+          <div class="poem-game__hud">
+            <dl class="poem-game__stats">
+              <div class="poem-game__stat">
+                <dt>关卡</dt>
+                <dd id="level-count">1 / 5</dd>
+              </div>
+              <div class="poem-game__stat">
+                <dt>得分</dt>
+                <dd id="score-count">8.0 / 8.0</dd>
+              </div>
+              <div class="poem-game__stat">
+                <dt>剩余机会</dt>
+                <dd>
+                  <span
+                    class="poem-game__chances"
+                    id="chance-dots"
+                    role="img"
+                    aria-label="剩余机会 3 次，共 3 次"
+                  ></span>
+                </dd>
+              </div>
+            </dl>
+            <div class="poem-game__hints">
+              <button type="button" class="poem-game__hint-btn" id="hint-title-btn">
+                提示：诗题与作者
+                <span class="poem-game__cost">−0.6 分</span>
+              </button>
+              <button
+                type="button"
+                class="poem-game__hint-btn"
+                id="hint-answer-btn"
+                disabled
+              >
+                公布答案
+                <span class="poem-game__cost">−1.0 分</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="poem-game__hint" id="hint-text" aria-live="polite" hidden></p>
+          <p class="poem-game__feedback" id="feedback" aria-live="polite"></p>
+
+          <div class="poem-game__board" id="game-board">
+            <div class="poem-game__board-head">
+              <h2 id="game-title">把字块拼成两句诗</h2>
+              <span class="poem-game__stamp" id="result-stamp" aria-hidden="true" hidden>正确</span>
+            </div>
+
+            <div class="poem-game__lines">
+              <div class="poem-line">
+                <span class="poem-line__label" id="upper-label">上句</span>
+                <div
+                  class="poem-line__slots"
+                  id="upper-slots"
+                  role="group"
+                  aria-labelledby="upper-label"
+                ></div>
+              </div>
+              <div class="poem-line">
+                <span class="poem-line__label" id="lower-label">下句</span>
+                <div
+                  class="poem-line__slots"
+                  id="lower-slots"
+                  role="group"
+                  aria-labelledby="lower-label"
+                ></div>
+              </div>
+            </div>
+
+            <div class="poem-game__pool-wrap">
+              <p class="poem-game__pool-label" id="pool-label">
+                字块池（剩余 <span id="pool-remaining">10</span> 字）
+              </p>
+              <div
+                class="poem-game__pool"
+                id="char-pool"
+                role="group"
+                aria-labelledby="pool-label"
+              ></div>
+            </div>
+
+            <button type="button" class="poem-game__next-btn" id="next-btn" hidden>
+              下一关
+            </button>
+          </div>
+        </div>
+
+        <div class="poem-game__result" id="result-panel" hidden>
+          <span class="poem-game__result-stamp" id="result-tag" aria-hidden="true">完成</span>
+          <h2 id="result-title" tabindex="-1">挑战完成</h2>
+          <p class="poem-game__result-score">
+            本局得分 <strong id="result-score">8.0</strong> / 8.0
+          </p>
+          <p class="poem-game__result-note" id="result-note"></p>
+          <button type="button" class="poem-game__next-btn" id="restart-btn">
+            再来一局
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!--# include virtual="/partials/site-footer.html" -->
+  </body>
+</html>

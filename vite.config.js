@@ -10,6 +10,10 @@ export default defineConfig({
         notes: resolve(import.meta.dirname, "notes/index.html"),
         note: resolve(import.meta.dirname, "notes/note.html"),
         works: resolve(import.meta.dirname, "works/index.html"),
+        poemPuzzle: resolve(
+          import.meta.dirname,
+          "works/poem-puzzle/index.html"
+        ),
       },
     },
   },
