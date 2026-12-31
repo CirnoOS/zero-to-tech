@@ -1,5 +1,9 @@
 # 变更日志
 
+## 2026-12-31
+
+- 页脚公安备案链接加入公安备案图标：图标移至 `public/assets/images/beian-icon.png`，在 `public/partials/site-footer.html` 中以 `/assets/images/beian-icon.png` 引用并随链接展示。
+
 ## 2026-12-26
 
 - 云服务器 Nginx 模板加入 HTTPS：80 端口 301 跳转到 https，443 端口加载证书提供站点；部署文档补充证书路径、端口放行和验证说明。

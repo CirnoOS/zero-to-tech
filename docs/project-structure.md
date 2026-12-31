@@ -27,7 +27,7 @@ zero-to-tech/
 │   ├── partials/
 │   │   └── site-footer.html        公共页脚片段，由 Nginx SSI 引入
 │   ├── assets/
-│   │   ├── images/                 站点图片（头像 cirno.jpg 等）
+│   │   ├── images/                 站点图片（头像 cirno.jpg、公安备案图标 beian-icon.png）
 │   │   ├── js/vendor/              本地第三方 JS（marked.min.js）
 │   │   └── vendor/katex/           本地 KaTeX（katex.min.css、katex.min.js、fonts/）
 │   └── notes/

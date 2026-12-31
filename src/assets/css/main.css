@@ -1070,12 +1070,21 @@ main {
 }
 
 .site-footer__beian a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   color: inherit;
   text-decoration: none;
 }
 
 .site-footer__beian a:hover {
   text-decoration: underline;
+}
+
+.site-footer__beian-icon {
+  display: block;
+  width: 1.125rem;
+  height: 1.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
